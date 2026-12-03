@@ -1,0 +1,42 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}Create your account · Roadmap Board{% endblock %}
+
+{% block content %}
+  <main class="rb-auth">
+    <form class="rb-card rb-auth-card rb-stack" method="post" data-password-rules>
+      {% csrf_token %}
+      <div>
+        <h1 class="rb-h2">Create your account</h1>
+        <p class="rb-lead" style="font-size: 15px">Sign up to submit ideas and vote.</p>
+      </div>
+
+      <div class="rb-field">
+        <label class="rb-label" for="signup-username">Username</label>
+        <input class="rb-input{% if form.username.errors %} has-error{% endif %}" id="signup-username" name="username" type="text" required value="{{ form.username.value|default:'' }}">
+        <p class="rb-hint">Letters, digits and @/./+/-/_ only.</p>
+        {% for error in form.username.errors %}<p class="rb-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <div class="rb-field">
+        <label class="rb-label" for="signup-password1">Password</label>
+        <input class="rb-input" id="signup-password1" name="password1" type="password" required>
+      </div>
+
+      <div class="rb-field">
+        <label class="rb-label" for="signup-password2">Confirm password</label>
+        <input class="rb-input{% if form.password2.errors %} has-error{% endif %}" id="signup-password2" name="password2" type="password" required>
+        {% for error in form.password2.errors %}<p class="rb-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <ul class="rb-rules" aria-label="Password requirements">
+        <li class="rb-rule" data-rule="length">At least 8 characters</li>
+        <li class="rb-rule" data-rule="numeric">Not only numbers</li>
+        <li class="rb-rule" data-rule="match">Passwords match</li>
+      </ul>
+
+      <button class="rb-btn rb-btn--primary rb-btn--lg rb-btn--block" type="submit">Create account</button>
+      <p class="rb-form-foot">Already have an account? <a class="rb-text-link" href="{% url 'login' %}">Log in</a></p>
+    </form>
+  </main>
+{% endblock %}

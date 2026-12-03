@@ -1,0 +1,31 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}Log in · Roadmap Board{% endblock %}
+
+{% block content %}
+  <main class="rb-auth">
+    <form class="rb-card rb-auth-card rb-stack" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div>
+        <h1 class="rb-h2">Log in</h1>
+        <p class="rb-lead" style="font-size: 15px">Log in to submit ideas and vote.</p>
+      </div>
+
+      {% if form.errors %}<p class="rb-error">That username and password didn't match. Try again.</p>{% endif %}
+
+      <div class="rb-field">
+        <label class="rb-label" for="login-username">Username</label>
+        <input class="rb-input" id="login-username" name="username" type="text" required value="{{ form.username.value|default:'' }}">
+      </div>
+
+      <div class="rb-field">
+        <label class="rb-label" for="login-password">Password</label>
+        <input class="rb-input" id="login-password" name="password" type="password" required>
+      </div>
+
+      <button class="rb-btn rb-btn--primary rb-btn--lg rb-btn--block" type="submit">Log in</button>
+      <p class="rb-form-foot">New here? <a class="rb-text-link" href="{% url 'signup' %}">Create an account</a></p>
+    </form>
+  </main>
+{% endblock %}

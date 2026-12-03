@@ -1,0 +1,11 @@
+[project]
+name = "roadmap-board"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1.4",
+    "gunicorn>=27.0.1",
+    "psycopg[binary]>=3.3.9",
+    "python-dotenv>=1.2.4",
+    "whitenoise>=6.12.0",
+]
