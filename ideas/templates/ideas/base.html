@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Roadmap Board · Learn with Sumit{% endblock %}</title>
+  <title>{% block title %}Roadmap Board{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -22,17 +22,7 @@
         <span class="rb-brand-by">by Learn with Sumit</span>
       </a>
       <nav class="rb-nav" aria-label="Main">
-        {% if user.is_authenticated %}
-          <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button class="rb-link" type="submit">Log out</button>
-          </form>
-          <a class="rb-btn rb-btn--primary" href="{% url 'idea_create' %}">Submit idea</a>
-          <span class="rb-avatar" role="img" aria-label="Signed in as {{ user.username }}">{{ user.username|slice:":2"|upper }}</span>
-        {% else %}
-          <a class="rb-link" href="{% url 'login' %}">Log in</a>
-          <a class="rb-btn" href="{% url 'signup' %}">Sign up</a>
-        {% endif %}
+        <a class="rb-btn rb-btn--primary" href="{% url 'idea_create' %}">Submit idea</a>
       </nav>
     </div>
   </header>

@@ -13,7 +13,6 @@
       <article class="rb-detail-main">
         <span class="rb-status rb-status--{{ idea.status }}">{{ idea.get_status_display }}</span>
         <h1 class="rb-h1" style="margin-top: 12px">{{ idea.title }}</h1>
-        <p class="rb-meta" style="margin-top: 8px">by {{ idea.author|default:"Anonymous" }} · {{ idea.created_at|timesince }} ago</p>
         {% if idea.description %}<p class="rb-prose">{{ idea.description|linebreaksbr }}</p>{% endif %}
 
         <ol class="rb-steps" aria-label="Progress">
@@ -26,17 +25,9 @@
       <aside class="rb-detail-side">
         <div class="rb-votebox">
           <div>
-            <div class="rb-bignum">{{ idea.vote_count }}</div>
+            <div class="rb-bignum">0</div>
             <p class="rb-hint" style="margin-top: 6px">votes</p>
           </div>
-          <form class="rb-vote-form" method="post" action="{% url 'vote' idea.pk %}">
-            {% csrf_token %}
-            {% if voted %}
-              <button class="rb-btn rb-btn--lg rb-btn--block is-voted" type="submit" aria-pressed="true" data-voted-label="You voted">You voted</button>
-            {% else %}
-              <button class="rb-btn rb-btn--primary rb-btn--lg rb-btn--block" type="submit" aria-pressed="false" data-voted-label="You voted">Vote for this idea</button>
-            {% endif %}
-          </form>
         </div>
       </aside>
     </div>
